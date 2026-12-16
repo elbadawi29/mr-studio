@@ -75,7 +75,7 @@
     lbPrev: "Previous",
     lbNext: "Next",
     altHeroMain: "Portrait of a man among yellow blossom",
-    altHeroSmall: "Detail of a bride's pearl headpiece"
+    altHeroSmall: "The bride and groom smiling together"
   };
 
   /* Gallery: caption + category in both languages, keyed by image file. */
