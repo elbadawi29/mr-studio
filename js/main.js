@@ -96,7 +96,7 @@
       ar: { cap: "بالونات ذهبية", cat: "مناسبات" },
       en: { cap: "Gold balloons", cat: "Events" }
     },
-    "mr-02.jpg": {
+    "sunset-couple.jpg": {
       ar: { cap: "غروب، لحظة للثنائي", cat: "أفراح" },
       en: { cap: "Sunset, the two of them", cat: "Weddings" }
     },
