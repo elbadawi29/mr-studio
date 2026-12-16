@@ -326,8 +326,11 @@ html[lang="ar"] .hero-tags { letter-spacing: 0; text-transform: none; font-size:
 .hero-media {
   position: relative;
   justify-self: end;
-  width: min(100%, 520px);
-  padding-block-end: 12%;
+  width: min(100%, 560px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+  align-items: end;
+  gap: clamp(8px, 1vw, 12px);
 }
 
 .hero-frame {
@@ -344,10 +347,6 @@ html[lang="ar"] .hero-tags { letter-spacing: 0; text-transform: none; font-size:
 }
 
 .hero-frame--small {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: -8%;
-  width: 46%;
   border-color: var(--line-2);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
 }
@@ -541,32 +540,25 @@ html[lang="ar"] .chip { letter-spacing: 0; text-transform: none; font-size: 0.88
   border: 1px solid var(--line);
   background: var(--ink-3);
   cursor: zoom-in;
-  overflow: hidden;
 }
 .tile-btn img {
+  display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.9s var(--ease), filter 0.6s var(--ease);
+  transition: filter 0.4s var(--ease);
 }
-.tile-btn:hover img,
-.tile-btn:focus-visible img { transform: scale(1.035); filter: brightness(0.82); }
+.tile-btn:hover,
+.tile-btn:focus-visible { border-color: var(--gold); }
 
 .tile-cap {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline: 0;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  padding: 1.6rem 1rem 0.9rem;
+  padding: 0.7rem 0.85rem 0.8rem;
   text-align: start;
-  background: linear-gradient(to top, rgba(8, 7, 6, 0.9), rgba(8, 7, 6, 0.35) 55%, transparent);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  border-block-start: 1px solid var(--line);
+  background: var(--ink-3);
 }
-.tile-btn:hover .tile-cap,
-.tile-btn:focus-visible .tile-cap { opacity: 1; transform: none; }
 
 .tile-cat {
   font-size: 0.62rem;
@@ -577,9 +569,7 @@ html[lang="ar"] .chip { letter-spacing: 0; text-transform: none; font-size: 0.88
 html[lang="ar"] .tile-cat { letter-spacing: 0; text-transform: none; font-size: 0.74rem; }
 .tile-name { font-size: 0.88rem; color: var(--sand); }
 
-@media (hover: none) {
-  .tile-cap { opacity: 1; transform: none; }
-}
+
 
 /* ---------- about ---------- */
 
@@ -812,8 +802,7 @@ html[lang="ar"] .lb-cat { letter-spacing: 0; text-transform: none; font-size: 0.
 
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; gap: clamp(2.2rem, 6vw, 3.4rem); }
-  .hero-media { justify-self: stretch; width: min(100%, 560px); margin-inline: auto; padding-block-end: 10%; }
-  .hero-frame--small { inset-inline-start: auto; inset-inline-end: 0; width: 42%; }
+  .hero-media { justify-self: stretch; width: min(100%, 620px); margin-inline: auto; }
   .services { grid-template-columns: 1fr; }
   .svc--wide { grid-column: auto; }
   .about-grid { grid-template-columns: 1fr; }
@@ -869,7 +858,9 @@ html[lang="ar"] .lb-cat { letter-spacing: 0; text-transform: none; font-size: 0.
 
 @media (max-width: 520px) {
   .grid { grid-template-columns: 1fr; }
-  .hero-frame--small { width: 46%; }
+  .hero-media { grid-template-columns: 1fr; gap: 8px; justify-items: end; }
+  .hero-frame { width: 100%; }
+  .hero-frame--small { width: 58%; }
   .lb-body { grid-template-columns: 1fr; justify-items: center; }
   .lb-nav { position: fixed; inset-block-end: 3.2rem; }
   .lb-prev { inset-inline-start: 1rem; }
